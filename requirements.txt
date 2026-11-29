@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch
 torchvision
 ultralytics
@@ -6,7 +7,7 @@ openai
 fastapi
 uvicorn[standard]
 python-dotenv
-numpy
+numpy<2
 pillow
 shapely>=2.0.0
 slowapi
