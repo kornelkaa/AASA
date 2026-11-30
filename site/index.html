@@ -35,6 +35,8 @@
     .decision dd { margin: 4px 0 0; font-size: 14px; }
     table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
     th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #e4e7eb; }
+    .infobox { margin: 20px 24px 0; padding: 12px 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 14px; line-height: 1.5; color: #1e3a8a; }
+    .infobox a { color: #1d4ed8; font-weight: 600; }
     @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -42,6 +44,13 @@
   <header>
     <h1>Agentic Autonomous Scene Analyzer</h1>
   </header>
+
+  <aside class="infobox" id="static-info" hidden>
+    <strong>Precomputed demo.</strong> To keep this site fast and free to host, every scene and frame was analyzed ahead of time
+    and the results are served as static files. The pipeline itself is real: YOLOv8 detection, lidar-camera fusion
+    and an LLM safety agent all ran on the nuScenes data to produce what you see here.
+    The full source code is on <a href="https://github.com/kornelkaa/aasa" target="_blank" rel="noopener">GitHub</a>.
+  </aside>
 
   <main>
     <section class="card">
@@ -92,6 +101,7 @@
 
     // Static mode (Cloudflare Pages): read precomputed files instead of calling the API.
     const STATIC = window.AASA_STATIC === true;
+    document.getElementById("static-info").hidden = !STATIC;
     const api = {
       scenes: () => STATIC ? "data/scenes.json" : "/scenes",
       frame: (s, f) => STATIC ? `data/frames/${s}/${f}.jpg` : `/frame?scene=${s}&frame=${f}`,
