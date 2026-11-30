@@ -12,3 +12,5 @@ data
 outputs
 tests
 scripts
+site
+wrangler.jsonc

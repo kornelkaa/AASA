@@ -1,0 +1,1 @@
+{"scene": 9, "frame": 29, "detections": [], "decision": {"scene_summary": "The road ahead is clear with no detected objects in the immediate vicinity.", "risk_level": "LOW", "critical_object": "None", "recommended_action": "MAINTAIN_SPEED", "reasoning": "No hazards or obstacles were detected by the sensors, allowing the vehicle to continue at its current speed safely."}}

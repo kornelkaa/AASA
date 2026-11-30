@@ -65,7 +65,7 @@ def health():
 @app.get("/scenes")
 def list_scenes():
     return [
-        {"index": i, "name": scene["name"], "description": scene["description"]}
+        {"index": i, "name": scene["name"], "description": scene["description"], "frames": scene["nbr_samples"]}
         for i, scene in enumerate(state["nusc"].scene)
     ]
 

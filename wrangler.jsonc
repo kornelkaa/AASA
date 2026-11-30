@@ -1,0 +1,8 @@
+{
+  "name": "aasa",
+  "compatibility_date": "2026-11-30",
+  // Precomputed static site produced by scripts/export_static.py --out site
+  "assets": {
+    "directory": "./site"
+  }
+}

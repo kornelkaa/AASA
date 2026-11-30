@@ -1,4 +1,4 @@
-data/
+/data/
 
 venv/
 .venv/
@@ -13,3 +13,4 @@ __pycache__/
 .env
 
 outputs
+dist/

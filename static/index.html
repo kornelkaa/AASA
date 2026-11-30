@@ -89,14 +89,23 @@
     const detectionsTable = document.getElementById("detections");
     const decisionCard = document.getElementById("decision");
 
+    // Static mode (Cloudflare Pages): read precomputed files instead of calling the API.
+    const STATIC = window.AASA_STATIC === true;
+    const api = {
+      scenes: () => STATIC ? "data/scenes.json" : "/scenes",
+      frame: (s, f) => STATIC ? `data/frames/${s}/${f}.jpg` : `/frame?scene=${s}&frame=${f}`,
+      analyze: (s, f) => STATIC ? `data/analysis/${s}/${f}.json` : `/analyze?scene=${s}&frame=${f}`,
+    };
+
     async function loadScenes() {
-      const response = await fetch("/scenes");
+      const response = await fetch(api.scenes());
       const scenes = await response.json();
       for (const scene of scenes) {
         const option = document.createElement("option");
         option.value = scene.index;
         option.textContent = `${scene.index}: ${scene.name}`;
         option.dataset.description = scene.description;
+        option.dataset.frames = scene.frames;
         sceneSelect.appendChild(option);
       }
       sceneSelect.addEventListener("change", updateSceneInfo);
@@ -106,13 +115,13 @@
     function updateSceneInfo() {
       const option = sceneSelect.selectedOptions[0];
       sceneDescription.textContent = option ? option.dataset.description : "";
+      frameInput.max = option ? option.dataset.frames - 1 : 0;
       frameInput.value = 0;
       loadFrame();
     }
 
     function loadFrame() {
-      const url = `/frame?scene=${sceneSelect.value}&frame=${frameInput.value}`;
-      frameImage.src = url;
+      frameImage.src = api.frame(sceneSelect.value, frameInput.value);
       clearOverlay();
     }
 
@@ -179,8 +188,8 @@
       statusEl.classList.remove("error");
       statusEl.textContent = "Analyzing... this can take a few seconds.";
       try {
-        const url = `/analyze?scene=${sceneSelect.value}&frame=${frameInput.value}`;
-        const response = await fetch(url, { method: "POST" });
+        const url = api.analyze(sceneSelect.value, frameInput.value);
+        const response = await fetch(url, { method: STATIC ? "GET" : "POST" });
         if (!response.ok) {
           const body = await response.json().catch(() => ({}));
           if (response.status === 429){throw new Error(body.detail || `Rate limit exceeded(${response.status})`);}
